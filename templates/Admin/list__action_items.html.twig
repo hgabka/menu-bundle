@@ -1,0 +1,7 @@
+{% set url = admin.itemsUrl(object) %}
+{% if url %}
+    <a class="btn btn-sm btn-default" href="{{ url }}">
+        <i class="fa fa-sitemap" aria-hidden="true"></i>
+        {{ 'hg_menu.action.items'|trans({}, 'messages') }}
+    </a>
+{% endif %}

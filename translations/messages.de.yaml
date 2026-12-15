@@ -1,0 +1,32 @@
+hg_menu:
+    back: Zurück zu den Menüs
+    breadcrumb:
+        menus: Menüs
+    group: Menüs
+    menu:
+        main: Hauptmenü
+    admin:
+        menu: Menüs
+        menu_item: Menüpunkte
+    label:
+        name: Menü
+        locale: Sprache
+        actions: Aktionen
+        menu: Menü
+        title: Titel
+        url: Link
+        new_window: In neuem Fenster öffnen
+        online: Sichtbar
+    help:
+        title: "Leer gelassen wird bei einem internen Link der Titel der Seite angezeigt."
+    item:
+        untitled: "(ohne Titel)"
+        entity: Menüpunkt
+        sub_entity: Untermenüpunkt
+    action:
+        items: Menüpunkte
+    validation:
+        title_required: "Der Titel ist erforderlich, wenn der Link keine interne Seite ist."
+breadcrumb:
+    link_menu_list: Menüs
+    link_menu_item_list: Menüpunkte

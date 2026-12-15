@@ -1,0 +1,88 @@
+# hgabka/menu-bundle
+
+Nyelvenként külön, többszintű menük Sonata admin fa-szerkesztővel. A menüket a konfiguráció adja (pl. `main`, `footer`), minden beállított nyelvhez külön menü jön létre.
+
+## Telepítés
+
+```bash
+composer require hgabka/menu-bundle
+```
+
+```php
+// config/bundles.php
+Hgabka\MenuBundle\HgabkaMenuBundle::class => ['all' => true],
+```
+
+A bundle a Gedmo fa (nested set) listenert használja (`stof_doctrine_extensions`: `tree: true`), és a `hgabka/node-bundle` URL-választóját (belső oldal, külső cím, e-mail). Migráció: `doctrine:migrations:diff`, két új tábla: `hg_menu_menu`, `hg_menu_menu_item`.
+
+## Konfiguráció
+
+```yaml
+# config/packages/hgabka_menu.yaml
+hgabka_menu:
+    menus:                      # név: címke (fordítási kulcs, a messages domainből)
+        main: app.menu.main
+        footer: app.menu.footer
+    locales: []                 # alapból a "requiredlocales" nyelvei
+    template: '@HgabkaMenu/Menu/menu.html.twig'
+```
+
+A `menus` megadható sima névlistaként is (`[main, footer]`). Alapértelmezés: egyetlen `main` menü.
+
+A hiányzó menük (új menünév vagy új nyelv esetén) létrejönnek, amikor valaki megnyitja az admin menülistát, vagy parancsból:
+
+```bash
+bin/console hgabka:menu:sync
+```
+
+## Admin
+
+- **Menük** (`hg_menu.admin.menu`): a menük listája (név, nyelv) és az „Menüpontok” gomb. Létrehozás, szerkesztés és törlés nincs, a menüket a konfiguráció adja.
+- **Menüpontok** (`hg_menu.admin.menu_item`): a menü fa-szerkesztője, **bal oldalt a fa**, jobbra a kiválasztott elem űrlapja. Húzással átrendezés, új alelem, törlés. Menüválasztás nélkül a menülistára irányít.
+
+Egy elem mezői: cím, hivatkozás (belső oldal, külső cím vagy e-mail), megnyitás új ablakban, látható. A cím csak belső oldal esetén hagyható üresen, ilyenkor az oldal címe jelenik meg.
+
+### Szerepkörök
+
+A szerepkörök a service id-ból jönnek (Sonata szerepkör-kezelő):
+
+| Admin | Szerepkörök |
+| --- | --- |
+| Menük | `ROLE_HG_MENU_ADMIN_MENU_{LIST,ALL}` |
+| Menüpontok | `ROLE_HG_MENU_ADMIN_MENU_ITEM_{LIST,CREATE,EDIT,DELETE,REORDER,ALL}` |
+
+```yaml
+# security.yaml
+role_hierarchy:
+    ROLE_MENU_ADMIN:
+        - ROLE_HG_MENU_ADMIN_MENU_ALL
+        - ROLE_HG_MENU_ADMIN_MENU_ITEM_ALL
+    ROLE_ADMIN:
+        - ROLE_HG_MENU_ADMIN_MENU_ALL
+        - ROLE_HG_MENU_ADMIN_MENU_ITEM_ALL
+```
+
+## Megjelenítés
+
+```twig
+{# kész <ul>/<li> kimenet, az aktuális nyelv menüje #}
+{{ hgabka_menu('main') }}
+{{ hgabka_menu('footer', {class: 'footer-menu', locale: 'en'}) }}
+
+{# saját markup: MenuNode objektumok fája #}
+{% for item in hgabka_menu_items('main') %}
+    <a href="{{ item.url }}"{{ item.active ? ' class="active"' }}>{{ item.title }}</a>
+    {% for child in item.children %} ... {% endfor %}
+{% endfor %}
+```
+
+Opciók: `template` (saját sablon; változói: `name`, `items`, `class`), `locale`, `class` (a gyökérlista css osztálya).
+
+Egy `MenuNode` mezői: `id`, `title`, `url`, `newWindow`, `active` (az elem oldala az aktuális), `hasActiveChild`, `children`, `level`; `hasChildren()`.
+
+A kimenetből kimarad az offline elem, és az offline vagy törölt oldalra mutató elem is, az alelemeivel együtt. A belső hivatkozásokat (`[NT12]`) egy lekérdezés oldja fel, az URL a node-bundle `URLHelper`-éből jön. Az `<li>` osztályai: `menu-item`, `menu-level-N`, `active`, `active-parent`, `has-children`.
+
+## Változások
+
+### 8.10.0
+- Első kiadás.

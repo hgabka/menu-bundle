@@ -1,0 +1,32 @@
+hg_menu:
+    back: Back to the menus
+    breadcrumb:
+        menus: Menus
+    group: Menus
+    menu:
+        main: Main menu
+    admin:
+        menu: Menus
+        menu_item: Menu items
+    label:
+        name: Menu
+        locale: Language
+        actions: Actions
+        menu: Menu
+        title: Title
+        url: Link
+        new_window: Open in a new window
+        online: Visible
+    help:
+        title: "Left empty, the title of the page is shown for an internal link."
+    item:
+        untitled: "(untitled)"
+        entity: menu item
+        sub_entity: submenu item
+    action:
+        items: Menu items
+    validation:
+        title_required: "The title is required unless the link is an internal page."
+breadcrumb:
+    link_menu_list: Menus
+    link_menu_item_list: Menu items

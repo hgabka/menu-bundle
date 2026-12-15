@@ -1,0 +1,32 @@
+hg_menu:
+    back: Vissza a menükhöz
+    breadcrumb:
+        menus: Menük
+    group: Menük
+    menu:
+        main: Főmenü
+    admin:
+        menu: Menük
+        menu_item: Menüpontok
+    label:
+        name: Menü
+        locale: Nyelv
+        actions: Műveletek
+        menu: Menü
+        title: Cím
+        url: Hivatkozás
+        new_window: Megnyitás új ablakban
+        online: Látható
+    help:
+        title: "Üresen hagyva belső oldal esetén az oldal címe jelenik meg."
+    item:
+        untitled: "(cím nélkül)"
+        entity: menüpont
+        sub_entity: almenüpont
+    action:
+        items: Menüpontok
+    validation:
+        title_required: "Cím megadása kötelező, ha a hivatkozás nem belső oldal."
+breadcrumb:
+    link_menu_list: Menük
+    link_menu_item_list: Menüpontok

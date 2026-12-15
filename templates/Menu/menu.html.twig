@@ -1,0 +1,21 @@
+{#
+  The default markup of hgabka_menu(). Variables: name, items (MenuNode list), class (css class of the root list).
+  Override it with the "template" option of the function or the hgabka_menu.template configuration.
+#}
+{% macro level(items, class) %}
+    <ul{% if class %} class="{{ class }}"{% endif %}>
+        {% for item in items %}
+            <li class="{{ ['menu-item', 'menu-level-' ~ item.level, item.active ? 'active', item.hasActiveChild ? 'active-parent', item.hasChildren ? 'has-children']|filter(c => c)|join(' ') }}">
+                {% if item.url %}
+                    <a href="{{ item.url }}"{% if item.newWindow %} target="_blank" rel="noopener"{% endif %}>{{ item.title }}</a>
+                {% else %}
+                    <span>{{ item.title }}</span>
+                {% endif %}
+                {% if item.hasChildren %}
+                    {{ _self.level(item.children, null) }}
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+{% endmacro %}
+{{ _self.level(items, class ?? 'menu menu-' ~ name) }}
