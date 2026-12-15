@@ -86,3 +86,6 @@ A kimenetből kimarad az offline elem, és az offline vagy törölt oldalra muta
 
 ### 8.10.0
 - Első kiadás.
+
+### 8.10.1
+- A menüpont hivatkozásánál a típus-legördülőben a telefonszám is választható (`tel:` link). Minimum `hgabka/node-bundle` ^8.11.3.
