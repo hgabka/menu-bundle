@@ -150,6 +150,7 @@ class MenuItemAdmin extends NestedTreeAdmin
                     URLChooserType::INTERNAL,
                     URLChooserType::EXTERNAL,
                     URLChooserType::EMAIL,
+                    URLChooserType::PHONE,
                 ],
             ])
             ->add('newWindow', CheckboxType::class, [
