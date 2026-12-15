@@ -16,6 +16,8 @@ use Symfony\Component\Intl\Exception\MissingResourceException;
 use Symfony\Component\Intl\Locales;
 use Symfony\Contracts\Service\Attribute\Required;
 
+use function count;
+
 /**
  * The menus (one per configured name and locale) are given by the configuration: the admin only lists them
  * and leads to their items.
@@ -100,15 +102,20 @@ class MenuAdmin extends AbstractAdmin
     #[Override]
     protected function configureListFields(ListMapper $list): void
     {
-        $list
-            ->add('name', null, [
-                'label' => 'hg_menu.label.name',
-                'template' => '@HgabkaMenu/Admin/list_name.html.twig',
-            ])
-            ->add('locale', null, [
+        $list->add('name', null, [
+            'label' => 'hg_menu.label.name',
+            'template' => '@HgabkaMenu/Admin/list_name.html.twig',
+        ]);
+
+        // With a single language the locale column carries no information.
+        if (count($this->getSynchronizer()->getLocales()) > 1) {
+            $list->add('locale', null, [
                 'label' => 'hg_menu.label.locale',
                 'template' => '@HgabkaMenu/Admin/list_locale.html.twig',
-            ])
+            ]);
+        }
+
+        $list
             ->add(ListMapper::NAME_ACTIONS, null, [
                 'label' => 'hg_menu.label.actions',
                 'actions' => [
