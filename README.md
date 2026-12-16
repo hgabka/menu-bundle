@@ -92,3 +92,6 @@ A kimenetből kimarad az offline elem, és az offline vagy törölt oldalra muta
 
 ### 8.10.2
 - A menük listájában nem szerepel a nyelv oszlop, ha csak egy nyelv van beállítva.
+
+### 8.10.3
+- `ide-twig.json`: a PhpStorm is megtalálja a `@HgabkaMenu` sablonokat.
