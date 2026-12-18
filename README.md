@@ -99,3 +99,7 @@ A kimenetből kimarad az offline elem, és az offline vagy törölt oldalra muta
 ## 8.10.4
 
 - Deprecationök: a Doctrine leképezésből kikerült az `alias` opció (DoctrineBundle 3.4), a `MenuItemRepository` `SortDirection`-t használ (Doctrine ORM), a `menu.html.twig` `??` kifejezése explicit zárójelet kapott (Twig 3.15). Javítás: a menü sablon megadott `class` értéke eddig hozzáfűzte a menü nevét (`nav nav--topmain`), most a megadott osztály kerül a listára, és csak az alapértelmezés `menu menu-<név>`. Követelmény: `hgabka/utils-bundle` ^8.12.0.
+
+## 8.10.5
+
+- A nyelvek `list<string>` típusúak, a felesleges `is_string()` ellenőrzés kikerült.
