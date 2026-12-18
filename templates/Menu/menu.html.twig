@@ -18,4 +18,4 @@
         {% endfor %}
     </ul>
 {% endmacro %}
-{{ _self.level(items, class ?? 'menu menu-' ~ name) }}
+{{ _self.level(items, class ?? ('menu menu-' ~ name)) }}
