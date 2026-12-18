@@ -72,7 +72,6 @@ class HgabkaMenuBundle extends AbstractBundle
                         'is_bundle' => false,
                         'dir' => __DIR__ . '/Entity',
                         'prefix' => 'Hgabka\MenuBundle\Entity',
-                        'alias' => 'HgabkaMenu',
                     ],
                 ],
             ],

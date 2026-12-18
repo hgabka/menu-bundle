@@ -5,6 +5,7 @@ namespace Hgabka\MenuBundle\Repository;
 use Doctrine\ORM\EntityManagerInterface;
 use Hgabka\MenuBundle\Entity\MenuItem;
 use Hgabka\UtilsBundle\Repository\NestedTreeRepository;
+use SortDirection;
 
 /**
  * @extends NestedTreeRepository<MenuItem>
@@ -30,7 +31,7 @@ class MenuItemRepository extends NestedTreeRepository
             ->andWhere('i.id <> :rootId')
             ->setParameter('root', $root)
             ->setParameter('rootId', $root->getId())
-            ->orderBy('i.lft', 'ASC')
+            ->orderBy('i.lft', SortDirection::Ascending)
             ->getQuery()
             ->getArrayResult()
         ;
