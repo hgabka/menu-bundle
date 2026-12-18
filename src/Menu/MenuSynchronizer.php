@@ -10,8 +10,6 @@ use Hgabka\UtilsBundle\Helper\HgabkaUtils;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-use function is_string;
-
 /**
  * Creates the configured menus (with their root items) for every locale where they are missing.
  */
@@ -51,7 +49,7 @@ class MenuSynchronizer
         }
 
         /** @var list<string> $locales */
-        $locales = array_values(array_filter($this->utils->getAvailableLocales(), static fn (mixed $l): bool => is_string($l) && '' !== $l));
+        $locales = array_values(array_filter($this->utils->getAvailableLocales(), static fn (string $l): bool => '' !== $l));
 
         return $locales;
     }
