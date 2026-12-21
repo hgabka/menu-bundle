@@ -103,3 +103,7 @@ A kimenetből kimarad az offline elem, és az offline vagy törölt oldalra muta
 ## 8.10.5
 
 - A nyelvek `list<string>` típusúak, a felesleges `is_string()` ellenőrzés kikerült.
+
+## 8.10.6
+
+- A `hgabka_menu.menus` kulcsai (a menük nevei) kötőjellel együtt maradnak meg: a Symfony konfig a tömbkulcsokban a kötőjelet aláhúzásra cserélte, így a `footer-menu` `footer_menu` lett volna, és a `hgabka_menu('footer-menu')` nem találta volna. (Ha egy projekt kötőjeles nevet adott meg, a menü eddig aláhúzással mentődött: az átállás új, üres menüt hoz létre a kötőjeles néven. A mostani projektekben ilyen nincs.)
