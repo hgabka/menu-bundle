@@ -13,21 +13,21 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 /**
  * Creates the configured menus (with their root items) for every locale where they are missing.
  */
-class MenuSynchronizer
+readonly class MenuSynchronizer
 {
     /**
      * @param array<string, string> $menus   name => label
      * @param list<string>          $locales
      */
     public function __construct(
-        private readonly EntityManagerInterface $em,
-        private readonly MenuRepository $menuRepository,
-        private readonly TranslatorInterface $translator,
-        private readonly HgabkaUtils $utils,
+        private EntityManagerInterface $em,
+        private MenuRepository $menuRepository,
+        private TranslatorInterface $translator,
+        private HgabkaUtils $utils,
         #[Autowire(param: 'hgabka_menu.menus')]
-        private readonly array $menus,
+        private array $menus,
         #[Autowire(param: 'hgabka_menu.locales')]
-        private readonly array $locales,
+        private array $locales,
     ) {
     }
 

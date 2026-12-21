@@ -8,13 +8,13 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Twig\Attribute\AsTwigFunction;
 use Twig\Environment;
 
-class MenuExtension
+readonly class MenuExtension
 {
     public function __construct(
-        private readonly MenuProvider $provider,
-        private readonly Environment $twig,
+        private MenuProvider $provider,
+        private Environment $twig,
         #[Autowire(param: 'hgabka_menu.template')]
-        private readonly string $template,
+        private string $template,
     ) {
     }
 

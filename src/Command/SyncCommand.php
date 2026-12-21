@@ -7,9 +7,9 @@ use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
 #[AsCommand(name: 'hgabka:menu:sync', description: 'Creates the configured menus where they are missing for a locale')]
-class SyncCommand
+readonly class SyncCommand
 {
-    public function __construct(private readonly MenuSynchronizer $synchronizer)
+    public function __construct(private MenuSynchronizer $synchronizer)
     {
     }
 

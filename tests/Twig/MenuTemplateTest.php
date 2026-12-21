@@ -34,6 +34,6 @@ final class MenuTemplateTest extends TestCase
         $loader = new FilesystemLoader();
         $loader->addPath(__DIR__ . '/../../templates', 'HgabkaMenu');
 
-        return (new Environment($loader, ['strict_variables' => true]))->render('@HgabkaMenu/Menu/menu.html.twig', $context);
+        return new Environment($loader, ['strict_variables' => true])->render('@HgabkaMenu/Menu/menu.html.twig', $context);
     }
 }

@@ -15,15 +15,15 @@ use Symfony\Component\HttpFoundation\RequestStack;
  * Builds the tree of a menu to render: the items of the locale, without the offline ones and the ones pointing
  * to an offline or deleted page (together with their subtrees), with the active item marked.
  */
-class MenuProvider
+readonly class MenuProvider
 {
     public function __construct(
-        private readonly MenuRepository $menuRepository,
-        private readonly MenuItemRepository $itemRepository,
-        private readonly EntityManagerInterface $em,
-        private readonly URLHelper $urlHelper,
-        private readonly RequestStack $requestStack,
-        private readonly HgabkaUtils $utils,
+        private MenuRepository $menuRepository,
+        private MenuItemRepository $itemRepository,
+        private EntityManagerInterface $em,
+        private URLHelper $urlHelper,
+        private RequestStack $requestStack,
+        private HgabkaUtils $utils,
     ) {
     }
 
