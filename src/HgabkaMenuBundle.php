@@ -18,6 +18,8 @@ class HgabkaMenuBundle extends AbstractBundle
         $definition->rootNode()
             ->children()
                 ->arrayNode('menus')
+                    // the names of the menus are used as they are ("footer-menu"): a dash in a key stays a dash
+                    ->normalizeKeys(false)
                     ->info('The menus every locale has: name => label (a translation key of the messages domain); a plain list of names is accepted too')
                     ->beforeNormalization()
                         ->ifTrue(static fn (mixed $v): bool => is_array($v) && array_is_list($v))
