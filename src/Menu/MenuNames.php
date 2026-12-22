@@ -2,6 +2,7 @@
 
 namespace Hgabka\MenuBundle\Menu;
 
+use InvalidArgumentException;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Intl\Exception\MissingResourceException;
 use Symfony\Component\Intl\Locales;
@@ -29,6 +30,8 @@ readonly class MenuNames
 
     /**
      * The name of a menu; with more than one language followed by the language of the menu.
+     *
+     * @throws InvalidArgumentException
      */
     public function getTitle(string $name, string $locale): string
     {

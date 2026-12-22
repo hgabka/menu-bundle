@@ -6,6 +6,8 @@ use Hgabka\MenuBundle\Admin\MenuAdmin;
 use Hgabka\MenuBundle\Admin\MenuItemAdmin;
 use Hgabka\MenuBundle\Menu\MenuLinks;
 use Hgabka\MenuBundle\Menu\MenuNames;
+use InvalidArgumentException;
+use LogicException;
 use Sonata\AdminBundle\Event\ConfigureMenuEvent;
 
 /**
@@ -23,6 +25,10 @@ readonly class AdminMenuListener
     ) {
     }
 
+    /**
+     * @throws InvalidArgumentException
+     * @throws LogicException
+     */
     public function addMenuItems(ConfigureMenuEvent $event): void
     {
         $group = $event->getMenu()->getChild('hg_menu.group');

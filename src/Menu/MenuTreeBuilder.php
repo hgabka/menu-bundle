@@ -12,7 +12,7 @@ use const PHP_URL_PATH;
  * @phpstan-type Row array{id: int, parentId: ?int, title: ?string, url: ?string, newWindow: bool, online: bool}
  * @phpstan-type Page array{title: string, online: bool, deleted: bool}
  */
-final class MenuTreeBuilder
+final readonly class MenuTreeBuilder
 {
     /** the internal page link of the URL chooser: [NT12] or [hu:NT12] */
     public const string PAGE_LINK = '/\[(?:[a-z_A-Z]+:)?NT(\d+)\]/';

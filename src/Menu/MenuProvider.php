@@ -9,6 +9,9 @@ use Hgabka\MenuBundle\Repository\MenuRepository;
 use Hgabka\NodeBundle\Entity\NodeTranslation;
 use Hgabka\NodeBundle\Helper\URLHelper;
 use Hgabka\UtilsBundle\Helper\HgabkaUtils;
+use Symfony\Component\DependencyInjection\Exception\ParameterNotFoundException;
+use Symfony\Component\DependencyInjection\Exception\ServiceCircularReferenceException;
+use Symfony\Component\DependencyInjection\Exception\ServiceNotFoundException;
 use Symfony\Component\HttpFoundation\RequestStack;
 
 /**
@@ -28,6 +31,10 @@ readonly class MenuProvider
     }
 
     /**
+     * @throws ParameterNotFoundException
+     * @throws ServiceCircularReferenceException
+     * @throws ServiceNotFoundException
+     *
      * @return list<MenuNode>
      */
     public function getItems(string $name, ?string $locale = null): array

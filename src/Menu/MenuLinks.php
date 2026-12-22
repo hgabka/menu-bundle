@@ -3,6 +3,7 @@
 namespace Hgabka\MenuBundle\Menu;
 
 use Hgabka\MenuBundle\Repository\MenuRepository;
+use InvalidArgumentException;
 
 /**
  * The links of the admin to the tree editors: one for every configured menu and language, in the order of the
@@ -19,6 +20,8 @@ readonly class MenuLinks
 
     /**
      * @param string $idParameter the id parameter of the menu item admin
+     *
+     * @throws InvalidArgumentException
      *
      * @return list<array{name: string, locale: string, title: string, rootId: ?int, parameters: array<string, int|string>}>
      */

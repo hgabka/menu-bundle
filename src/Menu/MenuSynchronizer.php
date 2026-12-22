@@ -2,12 +2,16 @@
 
 namespace Hgabka\MenuBundle\Menu;
 
+use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\Exception\ORMException;
 use Hgabka\MenuBundle\Entity\Menu;
 use Hgabka\MenuBundle\Entity\MenuItem;
 use Hgabka\MenuBundle\Repository\MenuRepository;
 use Hgabka\UtilsBundle\Helper\HgabkaUtils;
+use InvalidArgumentException;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\DependencyInjection\Exception\ParameterNotFoundException;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
@@ -40,6 +44,8 @@ readonly class MenuSynchronizer
     }
 
     /**
+     * @throws ParameterNotFoundException
+     *
      * @return list<string>
      */
     public function getLocales(): array
@@ -55,6 +61,10 @@ readonly class MenuSynchronizer
     }
 
     /**
+     * @throws InvalidArgumentException
+     * @throws ORMException
+     * @throws UniqueConstraintViolationException
+     *
      * @return int the number of the created menus
      */
     public function sync(): int

@@ -6,6 +6,7 @@ use Hgabka\MenuBundle\Controller\MenuAdminController;
 use Hgabka\MenuBundle\Entity\Menu;
 use Hgabka\MenuBundle\Menu\MenuLinks;
 use Hgabka\MenuBundle\Menu\MenuNames;
+use InvalidArgumentException;
 use Override;
 use Sonata\AdminBundle\Admin\AbstractAdmin;
 use Sonata\AdminBundle\Route\RouteCollectionInterface;
@@ -59,6 +60,8 @@ class MenuAdmin extends AbstractAdmin
 
     /**
      * A button for every menu instead of the list.
+     *
+     * @throws InvalidArgumentException
      */
     #[Override]
     protected function configureDashboardActions(array $actions): array

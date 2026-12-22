@@ -2,10 +2,13 @@
 
 namespace Hgabka\MenuBundle\Controller;
 
+use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
+use Doctrine\ORM\Exception\ORMException;
 use Hgabka\MenuBundle\Admin\MenuItemAdmin;
 use Hgabka\MenuBundle\Entity\Menu;
 use Hgabka\MenuBundle\Menu\MenuLinks;
 use Hgabka\MenuBundle\Menu\MenuSynchronizer;
+use InvalidArgumentException;
 use Sonata\AdminBundle\Controller\CRUDController;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\Request;
@@ -26,6 +29,10 @@ class MenuAdminController extends CRUDController
 
     /**
      * There is no list of the menus: the way leads to the editor of the first one.
+     *
+     * @throws InvalidArgumentException
+     * @throws ORMException
+     * @throws UniqueConstraintViolationException
      */
     public function listAction(Request $request): Response
     {

@@ -3,6 +3,7 @@
 namespace Hgabka\MenuBundle;
 
 use Hgabka\MenuBundle\Menu\MenuNames;
+use RuntimeException;
 use Symfony\Component\Config\Definition\Configurator\DefinitionConfigurator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
@@ -14,6 +15,9 @@ class HgabkaMenuBundle extends AbstractBundle
 {
     protected string $extensionAlias = 'hgabka_menu';
 
+    /**
+     * @throws RuntimeException
+     */
     public function configure(DefinitionConfigurator $definition): void
     {
         $definition->rootNode()

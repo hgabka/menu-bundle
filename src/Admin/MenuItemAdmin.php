@@ -10,12 +10,14 @@ use Hgabka\MenuBundle\Repository\MenuRepository;
 use Hgabka\NodeBundle\Form\Type\URLChooserType;
 use Hgabka\UtilsBundle\Admin\NestedTreeAdmin;
 use Hgabka\UtilsBundle\Form\Type\StaticControlType;
+use InvalidArgumentException;
 use Override;
 use Sonata\AdminBundle\Form\FormMapper;
 use Sonata\AdminBundle\Route\RouteCollectionInterface;
 use Symfony\Component\DependencyInjection\Attribute\AutoconfigureTag;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
+use Symfony\Component\HttpFoundation\Exception\BadRequestException;
 use Symfony\Contracts\Service\Attribute\Required;
 
 /**
@@ -55,6 +57,8 @@ class MenuItemAdmin extends NestedTreeAdmin
      * The root of the tree stands for the menu: it shows the name of the menu.
      *
      * @param array<string, mixed> $node
+     *
+     * @throws InvalidArgumentException
      */
     #[Override]
     public function toStringInTree($node): string
@@ -81,6 +85,9 @@ class MenuItemAdmin extends NestedTreeAdmin
         return null === $menu ? null : $this->menuNames?->getIcon($menu->getName());
     }
 
+    /**
+     * @throws InvalidArgumentException
+     */
     #[Override]
     public function toString(object $object): string
     {
@@ -96,18 +103,27 @@ class MenuItemAdmin extends NestedTreeAdmin
         return '' !== $title ? $title : $this->getTranslator()->trans('hg_menu.item.untitled', [], 'messages');
     }
 
+    /**
+     * @throws InvalidArgumentException
+     */
     #[Override]
     public function getEntityName(string $locale): string
     {
         return $this->getTranslator()->trans('hg_menu.item.entity', [], 'messages', $locale);
     }
 
+    /**
+     * @throws InvalidArgumentException
+     */
     #[Override]
     public function getSubEntityName(string $locale): string
     {
         return $this->getTranslator()->trans('hg_menu.item.sub_entity', [], 'messages', $locale);
     }
 
+    /**
+     * @throws BadRequestException
+     */
     #[Override]
     protected function alterNewInstance(object $object): void
     {
@@ -131,6 +147,9 @@ class MenuItemAdmin extends NestedTreeAdmin
         $collection->remove('batch');
     }
 
+    /**
+     * @throws InvalidArgumentException
+     */
     #[Override]
     protected function configureFormFields(FormMapper $form): void
     {
@@ -188,6 +207,9 @@ class MenuItemAdmin extends NestedTreeAdmin
         return $this->menuRepository?->findOneBy(['root' => $node['id']]);
     }
 
+    /**
+     * @throws InvalidArgumentException
+     */
     private function getMenuTitle(Menu $menu): string
     {
         return $this->menuNames?->getTitle($menu->getName(), $menu->getLocale()) ?? $menu->getName();

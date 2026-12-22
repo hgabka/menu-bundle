@@ -2,7 +2,10 @@
 
 namespace Hgabka\MenuBundle\Command;
 
+use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
+use Doctrine\ORM\Exception\ORMException;
 use Hgabka\MenuBundle\Menu\MenuSynchronizer;
+use InvalidArgumentException;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
@@ -13,6 +16,11 @@ readonly class SyncCommand
     {
     }
 
+    /**
+     * @throws InvalidArgumentException
+     * @throws ORMException
+     * @throws UniqueConstraintViolationException
+     */
     public function __invoke(SymfonyStyle $io): int
     {
         $created = $this->synchronizer->sync();
