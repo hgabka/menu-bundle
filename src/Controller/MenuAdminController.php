@@ -2,9 +2,12 @@
 
 namespace Hgabka\MenuBundle\Controller;
 
+use Hgabka\MenuBundle\Admin\MenuItemAdmin;
 use Hgabka\MenuBundle\Entity\Menu;
+use Hgabka\MenuBundle\Menu\MenuLinks;
 use Hgabka\MenuBundle\Menu\MenuSynchronizer;
 use Sonata\AdminBundle\Controller\CRUDController;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -13,15 +16,29 @@ use Symfony\Component\HttpFoundation\Response;
  */
 class MenuAdminController extends CRUDController
 {
-    public function __construct(private readonly MenuSynchronizer $synchronizer)
-    {
+    public function __construct(
+        private readonly MenuSynchronizer $synchronizer,
+        private readonly MenuLinks $links,
+        #[Autowire(service: 'hg_menu.admin.menu_item')]
+        private readonly MenuItemAdmin $itemAdmin,
+    ) {
     }
 
+    /**
+     * There is no list of the menus: the way leads to the editor of the first one.
+     */
     public function listAction(Request $request): Response
     {
-        // the menus the configuration (or a new locale) added are created when the editors open the list
+        $this->admin->checkAccess('list');
         $this->synchronizer->sync();
 
-        return parent::listAction($request);
+        foreach ($this->links->all($this->itemAdmin->getIdParameter()) as $link) {
+            if (null !== $link['rootId']) {
+                return $this->redirect($this->itemAdmin->generateUrl('list', $link['parameters']));
+            }
+        }
+
+        // no menu is configured
+        return $this->redirectToRoute('sonata_admin_dashboard');
     }
 }

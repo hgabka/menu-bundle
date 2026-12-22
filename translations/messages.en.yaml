@@ -1,7 +1,4 @@
 hg_menu:
-    back: Back to the menus
-    breadcrumb:
-        menus: Menus
     group: Menus
     menu:
         main: Main menu
@@ -9,9 +6,6 @@ hg_menu:
         menu: Menus
         menu_item: Menu items
     label:
-        name: Menu
-        locale: Language
-        actions: Actions
         menu: Menu
         title: Title
         url: Link
@@ -23,10 +17,7 @@ hg_menu:
         untitled: "(untitled)"
         entity: menu item
         sub_entity: submenu item
-    action:
-        items: Menu items
     validation:
         title_required: "The title is required unless the link is an internal page."
 breadcrumb:
-    link_menu_list: Menus
     link_menu_item_list: Menu items

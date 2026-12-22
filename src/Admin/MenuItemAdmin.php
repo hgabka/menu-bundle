@@ -3,7 +3,9 @@
 namespace Hgabka\MenuBundle\Admin;
 
 use Hgabka\MenuBundle\Controller\MenuItemController;
+use Hgabka\MenuBundle\Entity\Menu;
 use Hgabka\MenuBundle\Entity\MenuItem;
+use Hgabka\MenuBundle\Menu\MenuNames;
 use Hgabka\MenuBundle\Repository\MenuRepository;
 use Hgabka\NodeBundle\Form\Type\URLChooserType;
 use Hgabka\UtilsBundle\Admin\NestedTreeAdmin;
@@ -35,6 +37,14 @@ class MenuItemAdmin extends NestedTreeAdmin
 {
     private ?MenuRepository $menuRepository = null;
 
+    private ?MenuNames $menuNames = null;
+
+    #[Required]
+    public function setMenuNames(MenuNames $menuNames): void
+    {
+        $this->menuNames = $menuNames;
+    }
+
     #[Required]
     public function setMenuRepository(MenuRepository $menuRepository): void
     {
@@ -42,47 +52,48 @@ class MenuItemAdmin extends NestedTreeAdmin
     }
 
     /**
+     * The root of the tree stands for the menu: it shows the name of the menu.
+     *
      * @param array<string, mixed> $node
      */
     #[Override]
     public function toStringInTree($node): string
     {
+        $menu = $this->findMenuOfNode($node);
+        if (null !== $menu) {
+            return $this->getMenuTitle($menu);
+        }
+
         $title = trim((string) ($node['title'] ?? ''));
 
         return '' !== $title ? $title : $this->getTranslator()->trans('hg_menu.item.untitled', [], 'messages');
     }
 
+    /**
+     * The icon of a node of the tree (used by the tree template of utils-bundle), null for the default one.
+     *
+     * @param array<string, mixed> $node
+     */
+    public function getTreeIcon(array $node): ?string
+    {
+        $menu = $this->findMenuOfNode($node);
+
+        return null === $menu ? null : $this->menuNames?->getIcon($menu->getName());
+    }
+
     #[Override]
     public function toString(object $object): string
     {
+        if (null === $object->getParent() && null !== $object->getId()) {
+            $menu = $this->menuRepository?->findOneBy(['root' => $object]);
+            if (null !== $menu) {
+                return $this->getMenuTitle($menu);
+            }
+        }
+
         $title = trim((string) $object->getTitle());
 
         return '' !== $title ? $title : $this->getTranslator()->trans('hg_menu.item.untitled', [], 'messages');
-    }
-
-    /**
-     * The menu list goes in front of the path of the item in the breadcrumb.
-     *
-     * @return list<array{label: string, url: ?string}>
-     */
-    public function getBreadcrumbPrefix(): array
-    {
-        return [['label' => $this->getTranslator()->trans('hg_menu.breadcrumb.menus', [], 'messages'), 'url' => $this->getBackUrl()]];
-    }
-
-    /**
-     * The back link of the page leads to the menu list, not to the dashboard.
-     */
-    public function getBackUrl(): ?string
-    {
-        $admin = $this->getConfigurationPool()->getAdminByAdminCode('hg_menu.admin.menu');
-
-        return $admin->hasAccess('list') ? $admin->generateUrl('list') : null;
-    }
-
-    public function getBackLabel(): string
-    {
-        return $this->getTranslator()->trans('hg_menu.back', [], 'messages');
     }
 
     #[Override]
@@ -129,7 +140,7 @@ class MenuItemAdmin extends NestedTreeAdmin
             // the root only stands for the menu
             $form->add('title', StaticControlType::class, [
                 'label' => 'hg_menu.label.menu',
-                'html' => htmlspecialchars((string) $item->getTitle()),
+                'html' => htmlspecialchars($this->toString($item)),
             ]);
 
             return;
@@ -162,6 +173,24 @@ class MenuItemAdmin extends NestedTreeAdmin
                 'required' => false,
             ])
         ;
+    }
+
+    /**
+     * @param array<string, mixed> $node
+     */
+    private function findMenuOfNode(array $node): ?Menu
+    {
+        // only the root is on level 0
+        if (0 !== ($node['lvl'] ?? null)) {
+            return null;
+        }
+
+        return $this->menuRepository?->findOneBy(['root' => $node['id']]);
+    }
+
+    private function getMenuTitle(Menu $menu): string
+    {
+        return $this->menuNames?->getTitle($menu->getName(), $menu->getLocale()) ?? $menu->getName();
     }
 
     /**

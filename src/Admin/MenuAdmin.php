@@ -4,23 +4,18 @@ namespace Hgabka\MenuBundle\Admin;
 
 use Hgabka\MenuBundle\Controller\MenuAdminController;
 use Hgabka\MenuBundle\Entity\Menu;
-use Hgabka\MenuBundle\Menu\MenuSynchronizer;
-use LogicException;
+use Hgabka\MenuBundle\Menu\MenuLinks;
+use Hgabka\MenuBundle\Menu\MenuNames;
 use Override;
 use Sonata\AdminBundle\Admin\AbstractAdmin;
-use Sonata\AdminBundle\Datagrid\ListMapper;
 use Sonata\AdminBundle\Route\RouteCollectionInterface;
 use Symfony\Component\DependencyInjection\Attribute\AutoconfigureTag;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
-use Symfony\Component\Intl\Exception\MissingResourceException;
-use Symfony\Component\Intl\Locales;
 use Symfony\Contracts\Service\Attribute\Required;
 
-use function count;
-
 /**
- * The menus (one per configured name and locale) are given by the configuration: the admin only lists them
- * and leads to their items.
+ * The menus (one per configured name and locale) are given by the configuration: there is no list of them, the
+ * sidebar and the dashboard lead to the tree editor of each. The admin gives the group of the menus in both.
  *
  * @extends AbstractAdmin<Menu>
  */
@@ -38,7 +33,9 @@ class MenuAdmin extends AbstractAdmin
 {
     private ?MenuItemAdmin $itemAdmin = null;
 
-    private ?MenuSynchronizer $synchronizer = null;
+    private ?MenuLinks $links = null;
+
+    private ?MenuNames $names = null;
 
     #[Required]
     public function setItemAdmin(#[Autowire(service: 'hg_menu.admin.menu_item')] MenuItemAdmin $itemAdmin): void
@@ -47,81 +44,39 @@ class MenuAdmin extends AbstractAdmin
     }
 
     #[Required]
-    public function setSynchronizer(MenuSynchronizer $synchronizer): void
+    public function setMenuLinks(MenuLinks $links, MenuNames $names): void
     {
-        $this->synchronizer = $synchronizer;
-    }
-
-    public function getSynchronizer(): MenuSynchronizer
-    {
-        return $this->synchronizer ?? throw new LogicException('The menu synchronizer is not injected.');
-    }
-
-    /**
-     * The URL of the tree editor of a menu, null when the editor has no access to it.
-     */
-    public function getItemsUrl(Menu $menu): ?string
-    {
-        $root = $menu->getRoot();
-        if (null === $this->itemAdmin || null === $root || !$this->itemAdmin->hasAccess('list')) {
-            return null;
-        }
-
-        return $this->itemAdmin->generateUrl('list', [$this->itemAdmin->getIdParameter() => $root->getId()]);
-    }
-
-    public function getMenuLabel(string $name): string
-    {
-        $label = $this->getSynchronizer()->getMenus()[$name] ?? $name;
-
-        return $this->getTranslator()->trans($label, [], 'messages');
-    }
-
-    public function getLocaleName(string $locale): string
-    {
-        try {
-            return ucfirst(Locales::getName($locale, $this->getRequest()->getLocale()));
-        } catch (MissingResourceException) {
-            return $locale;
-        }
+        $this->links = $links;
+        $this->names = $names;
     }
 
     #[Override]
     protected function configureRoutes(RouteCollectionInterface $collection): void
     {
+        // Sonata shows only an admin with a list route: it redirects to the editor of the first menu
         $collection->clearExcept(['list']);
     }
 
+    /**
+     * A button for every menu instead of the list.
+     */
     #[Override]
-    protected function configureDefaultSortValues(array &$sortValues): void
+    protected function configureDashboardActions(array $actions): array
     {
-        $sortValues['_sort_by'] = 'name';
-        $sortValues['_sort_order'] = 'ASC';
-    }
-
-    #[Override]
-    protected function configureListFields(ListMapper $list): void
-    {
-        $list->add('name', null, [
-            'label' => 'hg_menu.label.name',
-            'template' => '@HgabkaMenu/Admin/list_name.html.twig',
-        ]);
-
-        // With a single language the locale column carries no information.
-        if (count($this->getSynchronizer()->getLocales()) > 1) {
-            $list->add('locale', null, [
-                'label' => 'hg_menu.label.locale',
-                'template' => '@HgabkaMenu/Admin/list_locale.html.twig',
-            ]);
+        if (null === $this->itemAdmin || null === $this->links || null === $this->names || !$this->itemAdmin->hasAccess('list')) {
+            return [];
         }
 
-        $list
-            ->add(ListMapper::NAME_ACTIONS, null, [
-                'label' => 'hg_menu.label.actions',
-                'actions' => [
-                    'items' => ['template' => '@HgabkaMenu/Admin/list__action_items.html.twig'],
-                ],
-            ])
-        ;
+        $actions = [];
+        foreach ($this->links->all($this->itemAdmin->getIdParameter()) as $link) {
+            $actions['menu_' . $link['name'] . '_' . $link['locale']] = [
+                'label' => $link['title'],
+                'translation_domain' => 'messages',
+                'url' => $this->itemAdmin->generateUrl('list', $link['parameters']),
+                'icon' => $this->names->getIcon($link['name']),
+            ];
+        }
+
+        return $actions;
     }
 }

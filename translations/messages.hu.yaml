@@ -1,7 +1,4 @@
 hg_menu:
-    back: Vissza a menükhöz
-    breadcrumb:
-        menus: Menük
     group: Menük
     menu:
         main: Főmenü
@@ -9,9 +6,6 @@ hg_menu:
         menu: Menük
         menu_item: Menüpontok
     label:
-        name: Menü
-        locale: Nyelv
-        actions: Műveletek
         menu: Menü
         title: Cím
         url: Hivatkozás
@@ -23,10 +17,7 @@ hg_menu:
         untitled: "(cím nélkül)"
         entity: menüpont
         sub_entity: almenüpont
-    action:
-        items: Menüpontok
     validation:
         title_required: "Cím megadása kötelező, ha a hivatkozás nem belső oldal."
 breadcrumb:
-    link_menu_list: Menük
     link_menu_item_list: Menüpontok

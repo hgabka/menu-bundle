@@ -2,6 +2,7 @@
 
 namespace Hgabka\MenuBundle;
 
+use Hgabka\MenuBundle\Menu\MenuNames;
 use Symfony\Component\Config\Definition\Configurator\DefinitionConfigurator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
@@ -20,7 +21,7 @@ class HgabkaMenuBundle extends AbstractBundle
                 ->arrayNode('menus')
                     // the names of the menus are used as they are ("footer-menu"): a dash in a key stays a dash
                     ->normalizeKeys(false)
-                    ->info('The menus every locale has: name => label (a translation key of the messages domain); a plain list of names is accepted too')
+                    ->info('The menus every locale has: name => label (a translation key of the messages domain) or name => {label, icon}; a plain list of names is accepted too')
                     ->beforeNormalization()
                         ->ifTrue(static fn (mixed $v): bool => is_array($v) && array_is_list($v))
                         ->then(static function (array $names): array {
@@ -33,8 +34,24 @@ class HgabkaMenuBundle extends AbstractBundle
                         })
                     ->end()
                     ->useAttributeAsKey('name')
-                    ->scalarPrototype()->end()
-                    ->defaultValue(['main' => 'hg_menu.menu.main'])
+                    ->arrayPrototype()
+                        ->beforeNormalization()
+                            ->ifString()
+                            ->then(static fn (string $label): array => ['label' => $label])
+                        ->end()
+                        ->children()
+                            ->scalarNode('label')
+                                ->info('A translation key of the messages domain; the name of the menu without one')
+                                ->defaultNull()
+                            ->end()
+                            ->scalarNode('icon')
+                                ->info('The CSS classes of the icon in the admin')
+                                ->defaultValue(MenuNames::DEFAULT_ICON)
+                                ->cannotBeEmpty()
+                            ->end()
+                        ->end()
+                    ->end()
+                    ->defaultValue(['main' => ['label' => 'hg_menu.menu.main', 'icon' => MenuNames::DEFAULT_ICON]])
                 ->end()
                 ->arrayNode('locales')
                     ->info('The locales of the menus; empty: the locales of the site ("requiredlocales")')
@@ -55,8 +72,16 @@ class HgabkaMenuBundle extends AbstractBundle
      */
     public function loadExtension(array $config, ContainerConfigurator $container, ContainerBuilder $builder): void
     {
+        $labels = [];
+        $icons = [];
+        foreach ($config['menus'] as $name => $menu) {
+            $labels[$name] = $menu['label'] ?? (string) $name;
+            $icons[$name] = $menu['icon'];
+        }
+
         $container->parameters()
-            ->set('hgabka_menu.menus', $config['menus'])
+            ->set('hgabka_menu.menus', $labels)
+            ->set('hgabka_menu.icons', $icons)
             ->set('hgabka_menu.locales', $config['locales'])
             ->set('hgabka_menu.template', $config['template'])
         ;

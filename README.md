@@ -22,14 +22,16 @@ A bundle a Gedmo fa (nested set) listenert használja (`stof_doctrine_extensions
 hgabka_menu:
     menus:                      # név: címke (fordítási kulcs, a messages domainből)
         main: app.menu.main
-        footer: app.menu.footer
+        footer:                 # ikonnal
+            label: app.menu.footer
+            icon: 'fa fa-link'  # CSS osztály; alapból "fa fa-sitemap"
     locales: []                 # alapból a "requiredlocales" nyelvei
     template: '@HgabkaMenu/Menu/menu.html.twig'
 ```
 
 A `menus` megadható sima névlistaként is (`[main, footer]`). Alapértelmezés: egyetlen `main` menü.
 
-A hiányzó menük (új menünév vagy új nyelv esetén) létrejönnek, amikor valaki megnyitja az admin menülistát, vagy parancsból:
+A hiányzó menük (új menünév vagy új nyelv esetén) létrejönnek, amikor valaki megnyitja őket az oldalsó menüből vagy a vezérlőpultról, vagy parancsból:
 
 ```bash
 bin/console hgabka:menu:sync
@@ -37,8 +39,9 @@ bin/console hgabka:menu:sync
 
 ## Admin
 
-- **Menük** (`hg_menu.admin.menu`): a menük listája (név, nyelv) és az „Menüpontok” gomb. Létrehozás, szerkesztés és törlés nincs, a menüket a konfiguráció adja.
-- **Menüpontok** (`hg_menu.admin.menu_item`): a menü fa-szerkesztője, **bal oldalt a fa**, jobbra a kiválasztott elem űrlapja. Húzással átrendezés, új alelem, törlés. Menüválasztás nélkül a menülistára irányít.
+- **Oldalsó menü**: a „Menük” alatt minden menühöz egy link a fa-szerkesztőre, több nyelv esetén nyelvenként (pl. „Lábléc menü - magyar”, „Lábléc menü - angol”). A fa gyökere a menü nevét és ikonját mutatja.
+- **Vezérlőpult**: a „Menük” sorban minden menühöz (nyelvenként) egy gomb, ugyanoda. Menülista nincs: a `hg_menu.admin.menu` listája az első menü szerkesztőjébe irányít; létrehozás, szerkesztés és törlés nincs, a menüket a konfiguráció adja.
+- **Menüpontok** (`hg_menu.admin.menu_item`): a menü fa-szerkesztője, **bal oldalt a fa**, jobbra a kiválasztott elem űrlapja. Húzással átrendezés, új alelem, törlés. A vissza gomb a vezérlőpultra visz. Menüválasztás nélkül az első menüre irányít.
 
 Egy elem mezői: cím, hivatkozás (belső oldal, külső cím vagy e-mail), megnyitás új ablakban, látható. A cím csak belső oldal esetén hagyható üresen, ilyenkor az oldal címe jelenik meg.
 
@@ -107,3 +110,9 @@ A kimenetből kimarad az offline elem, és az offline vagy törölt oldalra muta
 ## 8.10.6
 
 - A `hgabka_menu.menus` kulcsai (a menük nevei) kötőjellel együtt maradnak meg: a Symfony konfig a tömbkulcsokban a kötőjelet aláhúzásra cserélte, így a `footer-menu` `footer_menu` lett volna, és a `hgabka_menu('footer-menu')` nem találta volna. (Ha egy projekt kötőjeles nevet adott meg, a menü eddig aláhúzással mentődött: az átállás új, üres menüt hoz létre a kötőjeles néven. A mostani projektekben ilyen nincs.)
+
+## 8.11.0
+
+- A menük az oldalsó menüben, a „Menük” alatt és a vezérlőpulton is egyenként jelennek meg (nyelvenként), és egyből a fa-szerkesztőre visznek. A menülista megszűnt.
+- A menühöz ikon adható a konfigurációban (`{label, icon}`); a fa gyökere a menü nevét és ikonját mutatja. Követelmény: `hgabka/utils-bundle` ^8.17.0.
+- A breadcrumbből kikerült a „Menük” elem, a vissza gomb a vezérlőpultra visz.

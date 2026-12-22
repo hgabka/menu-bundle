@@ -28,4 +28,13 @@ final class ConfigurationTest extends TestCase
 
         self::assertSame(['main' => 'main', 'side-bar' => 'side-bar'], $container->getParameter('hgabka_menu.menus'));
     }
+
+    public function testAMenuHasAnOptionalIcon(): void
+    {
+        $container = new ContainerBuilder();
+        new HgabkaMenuBundle()->getContainerExtension()?->load([['menus' => ['main' => 'app.menu.main', 'footer' => ['label' => 'app.menu.footer', 'icon' => 'fa fa-link'], 'side' => []]]], $container);
+
+        self::assertSame(['main' => 'app.menu.main', 'footer' => 'app.menu.footer', 'side' => 'side'], $container->getParameter('hgabka_menu.menus'));
+        self::assertSame(['main' => 'fa fa-sitemap', 'footer' => 'fa fa-link', 'side' => 'fa fa-sitemap'], $container->getParameter('hgabka_menu.icons'));
+    }
 }
