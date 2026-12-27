@@ -116,3 +116,20 @@ A kimenetből kimarad az offline elem, és az offline vagy törölt oldalra muta
 - A menük az oldalsó menüben, a „Menük” alatt és a vezérlőpulton is egyenként jelennek meg (nyelvenként), és egyből a fa-szerkesztőre visznek. A menülista megszűnt.
 - A menühöz ikon adható a konfigurációban (`{label, icon}`); a fa gyökere a menü nevét és ikonját mutatja. Követelmény: `hgabka/utils-bundle` ^8.17.0.
 - A breadcrumbből kikerült a „Menük” elem, a vissza gomb a vezérlőpultra visz.
+
+## Headless JSON API
+
+Opt-in: az útvonalakat a kívánt prefixszel kell importálni.
+
+```yaml
+hgabka_menu_api:
+    resource: '@HgabkaMenuBundle/config/routing_api.yaml'
+    prefix: /api/v1
+```
+
+| Végpont | Válasz |
+| --- | --- |
+| `GET /menus` | `{menus, locales}` |
+| `GET /menus/{name}/{locale}` | `{name, locale, items: [{id, title, url, newWindow, children}]}`; az `url` a Symfony oldal címe |
+
+Ha a node-bundle (8.24) is telepítve van, a végpontok bekerülnek a `GET /openapi.json` leírásba, a hibák JSON-ok és a válaszok sütimentesek.
