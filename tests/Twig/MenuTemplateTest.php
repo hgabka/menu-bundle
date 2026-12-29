@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 namespace Hgabka\MenuBundle\Tests\Twig;
 
 use PHPUnit\Framework\TestCase;
@@ -10,6 +8,8 @@ use Twig\Loader\FilesystemLoader;
 
 /**
  * The default markup of the menu: the class of the root list.
+ *
+ * @coversNothing
  */
 final class MenuTemplateTest extends TestCase
 {

@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 namespace Hgabka\MenuBundle\Tests\DependencyInjection;
 
 use Hgabka\MenuBundle\HgabkaMenuBundle;

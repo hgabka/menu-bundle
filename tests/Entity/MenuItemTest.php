@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 namespace Hgabka\MenuBundle\Tests\Entity;
 
 use Hgabka\MenuBundle\Entity\MenuItem;

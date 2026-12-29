@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 namespace Hgabka\MenuBundle\Tests\Menu;
 
 use Hgabka\MenuBundle\Menu\MenuNode;
@@ -12,30 +10,6 @@ use PHPUnit\Framework\TestCase;
 #[CoversClass(MenuTreeBuilder::class)]
 final class MenuTreeBuilderTest extends TestCase
 {
-    /**
-     * @return array{id: int, parentId: ?int, title: ?string, url: ?string, newWindow: bool, online: bool}
-     */
-    private static function row(int $id, ?int $parent, ?string $title, ?string $url = null, bool $online = true, bool $newWindow = false): array
-    {
-        return ['id' => $id, 'parentId' => $parent, 'title' => $title, 'url' => $url, 'newWindow' => $newWindow, 'online' => $online];
-    }
-
-    private static function resolve(string $url): string
-    {
-        return 1 === preg_match('/\[NT(\d+)\]/', $url, $m) ? '/page-' . $m[1] : $url;
-    }
-
-    /**
-     * @param list<array{id: int, parentId: ?int, title: ?string, url: ?string, newWindow: bool, online: bool}> $rows
-     * @param array<int, array{title: string, online: bool, deleted: bool}>                                      $pages
-     *
-     * @return list<MenuNode>
-     */
-    private static function build(array $rows, array $pages = [], ?string $path = null): array
-    {
-        return MenuTreeBuilder::build($rows, 1, $pages, self::resolve(...), $path);
-    }
-
     public function testTheTreeFollowsTheParentsAndTheLevels(): void
     {
         $nodes = self::build([
@@ -125,5 +99,29 @@ final class MenuTreeBuilderTest extends TestCase
         $nodes = self::build([self::row(2, 1, 'A', 'https://a.example', true, true)]);
 
         self::assertTrue($nodes[0]->newWindow);
+    }
+
+    /**
+     * @return array{id: int, parentId: ?int, title: ?string, url: ?string, newWindow: bool, online: bool}
+     */
+    private static function row(int $id, ?int $parent, ?string $title, ?string $url = null, bool $online = true, bool $newWindow = false): array
+    {
+        return ['id' => $id, 'parentId' => $parent, 'title' => $title, 'url' => $url, 'newWindow' => $newWindow, 'online' => $online];
+    }
+
+    private static function resolve(string $url): string
+    {
+        return 1 === preg_match('/\[NT(\d+)\]/', $url, $m) ? '/page-' . $m[1] : $url;
+    }
+
+    /**
+     * @param list<array{id: int, parentId: ?int, title: ?string, url: ?string, newWindow: bool, online: bool}> $rows
+     * @param array<int, array{title: string, online: bool, deleted: bool}>                                     $pages
+     *
+     * @return list<MenuNode>
+     */
+    private static function build(array $rows, array $pages = [], ?string $path = null): array
+    {
+        return MenuTreeBuilder::build($rows, 1, $pages, self::resolve(...), $path);
     }
 }
