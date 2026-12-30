@@ -85,38 +85,6 @@ Egy `MenuNode` mezői: `id`, `title`, `url`, `newWindow`, `active` (az elem olda
 
 A kimenetből kimarad az offline elem, és az offline vagy törölt oldalra mutató elem is, az alelemeivel együtt. A belső hivatkozásokat (`[NT12]`) egy lekérdezés oldja fel, az URL a node-bundle `URLHelper`-éből jön. Az `<li>` osztályai: `menu-item`, `menu-level-N`, `active`, `active-parent`, `has-children`.
 
-## Változások
-
-### 8.10.0
-- Első kiadás.
-
-### 8.10.1
-- A menüpont hivatkozásánál a típus-legördülőben a telefonszám is választható (`tel:` link). Minimum `hgabka/node-bundle` ^8.11.3.
-
-### 8.10.2
-- A menük listájában nem szerepel a nyelv oszlop, ha csak egy nyelv van beállítva.
-
-### 8.10.3
-- `ide-twig.json`: a PhpStorm is megtalálja a `@HgabkaMenu` sablonokat.
-
-## 8.10.4
-
-- Deprecationök: a Doctrine leképezésből kikerült az `alias` opció (DoctrineBundle 3.4), a `MenuItemRepository` `SortDirection`-t használ (Doctrine ORM), a `menu.html.twig` `??` kifejezése explicit zárójelet kapott (Twig 3.15). Javítás: a menü sablon megadott `class` értéke eddig hozzáfűzte a menü nevét (`nav nav--topmain`), most a megadott osztály kerül a listára, és csak az alapértelmezés `menu menu-<név>`. Követelmény: `hgabka/utils-bundle` ^8.12.0.
-
-## 8.10.5
-
-- A nyelvek `list<string>` típusúak, a felesleges `is_string()` ellenőrzés kikerült.
-
-## 8.10.6
-
-- A `hgabka_menu.menus` kulcsai (a menük nevei) kötőjellel együtt maradnak meg: a Symfony konfig a tömbkulcsokban a kötőjelet aláhúzásra cserélte, így a `footer-menu` `footer_menu` lett volna, és a `hgabka_menu('footer-menu')` nem találta volna. (Ha egy projekt kötőjeles nevet adott meg, a menü eddig aláhúzással mentődött: az átállás új, üres menüt hoz létre a kötőjeles néven. A mostani projektekben ilyen nincs.)
-
-## 8.11.0
-
-- A menük az oldalsó menüben, a „Menük” alatt és a vezérlőpulton is egyenként jelennek meg (nyelvenként), és egyből a fa-szerkesztőre visznek. A menülista megszűnt.
-- A menühöz ikon adható a konfigurációban (`{label, icon}`); a fa gyökere a menü nevét és ikonját mutatja. Követelmény: `hgabka/utils-bundle` ^8.17.0.
-- A breadcrumbből kikerült a „Menük” elem, a vissza gomb a vezérlőpultra visz.
-
 ## Headless JSON API
 
 Opt-in: az útvonalakat a kívánt prefixszel kell importálni.
@@ -133,3 +101,39 @@ hgabka_menu_api:
 | `GET /menus/{name}/{locale}` | `{name, locale, items: [{id, title, url, newWindow, children}]}`; az `url` a Symfony oldal címe |
 
 Ha a node-bundle (8.24) is telepítve van, a végpontok bekerülnek a `GET /openapi.json` leírásba, a hibák JSON-ok és a válaszok sütimentesek.
+
+## Változások
+
+### 8.10.0
+- Első kiadás.
+
+### 8.10.1
+- A menüpont hivatkozásánál a típus-legördülőben a telefonszám is választható (`tel:` link). Minimum `hgabka/node-bundle` ^8.11.3.
+
+### 8.10.2
+- A menük listájában nem szerepel a nyelv oszlop, ha csak egy nyelv van beállítva.
+
+### 8.10.3
+- `ide-twig.json`: a PhpStorm is megtalálja a `@HgabkaMenu` sablonokat.
+
+### 8.10.4
+
+- Deprecationök: a Doctrine leképezésből kikerült az `alias` opció (DoctrineBundle 3.4), a `MenuItemRepository` `SortDirection`-t használ (Doctrine ORM), a `menu.html.twig` `??` kifejezése explicit zárójelet kapott (Twig 3.15). Javítás: a menü sablon megadott `class` értéke eddig hozzáfűzte a menü nevét (`nav nav--topmain`), most a megadott osztály kerül a listára, és csak az alapértelmezés `menu menu-<név>`. Követelmény: `hgabka/utils-bundle` ^8.12.0.
+
+### 8.10.5
+
+- A nyelvek `list<string>` típusúak, a felesleges `is_string()` ellenőrzés kikerült.
+
+### 8.10.6
+
+- A `hgabka_menu.menus` kulcsai (a menük nevei) kötőjellel együtt maradnak meg: a Symfony konfig a tömbkulcsokban a kötőjelet aláhúzásra cserélte, így a `footer-menu` `footer_menu` lett volna, és a `hgabka_menu('footer-menu')` nem találta volna. (Ha egy projekt kötőjeles nevet adott meg, a menü eddig aláhúzással mentődött: az átállás új, üres menüt hoz létre a kötőjeles néven. A mostani projektekben ilyen nincs.)
+
+### 8.11.0
+
+- A menük az oldalsó menüben, a „Menük” alatt és a vezérlőpulton is egyenként jelennek meg (nyelvenként), és egyből a fa-szerkesztőre visznek. A menülista megszűnt.
+- A menühöz ikon adható a konfigurációban (`{label, icon}`); a fa gyökere a menü nevét és ikonját mutatja. Követelmény: `hgabka/utils-bundle` ^8.17.0.
+- A breadcrumbből kikerült a „Menük” elem, a vissza gomb a vezérlőpultra visz.
+
+### 8.12.0
+
+- Headless API: a szerkesztett menük (lásd [Headless JSON API](#headless-json-api)).
